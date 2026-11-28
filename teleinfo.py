@@ -95,7 +95,18 @@ def signal_handler(sig, frame):
 
 
 # Dernières valeurs valides pour les index (doivent être croissants)
+# Couvre toutes les options tarifaires Enedis (Base, Heures Creuses, EJP, Tempo)
+# afin de continuer à fonctionner après un changement d'abonnement.
 dernieres_valeurs = {
+    # Option Base
+    "BASE": 0,
+    # Option Heures Creuses/Pleines
+    "HCHC": 0,
+    "HCHP": 0,
+    # Option EJP
+    "EJPHN": 0,
+    "EJPHPM": 0,
+    # Option Tempo
     "BBRHPJB": 0,
     "BBRHCJB": 0,
     "BBRHPJW": 0,
@@ -104,8 +115,13 @@ dernieres_valeurs = {
     "BBRHCJR": 0
 }
 
-# Valeurs valides pour PTEC (période tarifaire)
-valeurs_valides_ptec = {"HPJB", "HCJB", "HPJW", "HCJW", "HPJR", "HCJR"}
+# Valeurs valides pour PTEC (période tarifaire), toutes options confondues
+valeurs_valides_ptec = {
+    "TH..",  # Base (Toutes Heures)
+    "HC..", "HP..",  # Heures Creuses/Pleines
+    "HN..", "PM..",  # EJP (Heures Normales / Pointe Mobile)
+    "HPJB", "HCJB", "HPJW", "HCJW", "HPJR", "HCJR"  # Tempo
+}
 
 # Valeurs valides pour DEMAIN (couleur Tempo)
 valeurs_valides_demain = {"----", "BLEU", "BLAN", "ROUG"}

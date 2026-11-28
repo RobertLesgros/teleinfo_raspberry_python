@@ -207,6 +207,11 @@ Le script publie automatiquement la configuration MQTT Discovery. Les entités s
 | `PAPP` | Puissance apparente instantanée | VA |
 | `IINST` | Intensité instantanée | A |
 | `ISOUSC` | Intensité souscrite | A |
+| `BASE` | Index Base (option sans heures creuses) | Wh |
+| `HCHC` | Index Heures Creuses | Wh |
+| `HCHP` | Index Heures Pleines | Wh |
+| `EJPHN` | Index Heures Normales (option EJP) | Wh |
+| `EJPHPM` | Index Heures de Pointe Mobile (option EJP) | Wh |
 | `BBRHCJB` | Index Heures Creuses Jours Bleus | Wh |
 | `BBRHPJB` | Index Heures Pleines Jours Bleus | Wh |
 | `BBRHCJW` | Index Heures Creuses Jours Blancs | Wh |
@@ -216,6 +221,8 @@ Le script publie automatiquement la configuration MQTT Discovery. Les entités s
 | `PTEC` | Période tarifaire en cours | - |
 | `DEMAIN` | Couleur du lendemain (Tempo) | - |
 | `ADPS` | Avertissement dépassement puissance | A |
+
+Seuls les index correspondant à l'option tarifaire réellement souscrite sont présents dans la trame envoyée par le compteur ; les autres n'apparaîtront simplement jamais dans Home Assistant.
 
 ### Statistiques de qualité de ligne
 
