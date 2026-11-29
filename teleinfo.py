@@ -539,7 +539,10 @@ try:
                 timeout=1
             )
             break
-        except serial.SerialException as e:
+        except (serial.SerialException, OSError) as e:
+            # OSError couvre les erreurs termios (ex: EINVAL) remontées par le
+            # mini-UART du Pi (/dev/ttyS0) quand son horloge instable empêche
+            # de régler un baud rate bas comme 1200.
             print(f"Port série indisponible ({e}), tentative {tentative}/{STARTUP_RETRIES}")
             if enable_logs:
                 logging.warning(f"Port série indisponible ({e}), tentative {tentative}/{STARTUP_RETRIES}")
